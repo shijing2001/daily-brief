@@ -8,7 +8,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
-    private static final String START_URL = "https://shijing2001.github.io/daily-brief/today/?v=2";
+    private static final String START_URL = "https://shijing2001.github.io/daily-brief/today/?v=3";
     private WebView webView;
 
     @Override
@@ -38,6 +38,15 @@ public class MainActivity extends Activity {
             webView.goBack();
         } else {
             super.onBackPressed();
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (webView != null) {
+            webView.evaluateJavascript(
+                "window.todayRefreshPage && window.todayRefreshPage()", null);
         }
     }
 
