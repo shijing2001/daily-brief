@@ -128,6 +128,10 @@
     return list;
   }
 
+  function clearChildren(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
   function appendParagraphs(parent, text) {
     const parts = String(text)
       .split(/\n+/)
@@ -350,7 +354,7 @@
     const projectMap = new Map(projects.map((project) => [project.id, project]));
     if (entriesData.preview === true) previewBanner.hidden = false;
 
-    app.replaceChildren();
+    clearChildren(app);
     if (!entries.length) {
       app.append(el('p', 'empty', '还没有记录。'));
     } else {
@@ -372,7 +376,7 @@
 
   function renderError(error) {
     console.error(error);
-    app.replaceChildren();
+    clearChildren(app);
     const message =
       window.location.protocol === 'file:'
         ? '请不要直接双击 HTML 文件打开；本地预览请用本地服务器，例如在仓库目录运行 python3 -m http.server 8080，再打开 /today/。'
