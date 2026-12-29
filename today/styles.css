@@ -147,6 +147,55 @@ body {
   font-weight: 600;
 }
 
+.refresh-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: -6px 0 16px;
+}
+
+.refresh-button {
+  min-width: 96px;
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 253, 249, .65);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: calc(15px * var(--text-scale));
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.refresh-button:hover,
+.refresh-button:active {
+  background: var(--card);
+}
+
+.refresh-button:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+.refresh-status {
+  min-height: 1.4em;
+  color: var(--muted);
+  font-size: calc(14px * var(--text-scale));
+  line-height: 1.4;
+}
+
+.refresh-status[data-tone="ok"] {
+  color: #4d6842;
+}
+
+.refresh-status[data-tone="error"] {
+  color: #9b4a3a;
+}
+
 .preview-banner {
   margin: 0 0 20px;
   padding: 10px 14px;
