@@ -1,11 +1,19 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-text-size="large">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#f7f2e9">
   <title>今日份</title>
+  <script>
+    try {
+      var savedTextSize = localStorage.getItem('today-text-size');
+      if (savedTextSize === 'standard' || savedTextSize === 'large' || savedTextSize === 'xlarge') {
+        document.documentElement.dataset.textSize = savedTextSize;
+      }
+    } catch (error) {}
+  </script>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -17,6 +25,13 @@
       <p class="subtitle">一些日常生活的记录</p>
       <p class="tagline">不定期更新，有时候忙着生活，就忘记记录生活了。</p>
     </header>
+
+    <div class="text-size-control" role="group" aria-label="文字大小">
+      <span class="text-size-label">字号</span>
+      <button class="text-size-option" type="button" data-text-size-option="standard" aria-pressed="false">标准</button>
+      <button class="text-size-option" type="button" data-text-size-option="large" aria-pressed="true">大</button>
+      <button class="text-size-option" type="button" data-text-size-option="xlarge" aria-pressed="false">更大</button>
+    </div>
 
     <div id="preview-banner" class="preview-banner" hidden>
       现在是预览版，下面的内容都是示例，不是真实近况。

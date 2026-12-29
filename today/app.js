@@ -12,6 +12,38 @@
     paused: '暂时停一停',
     done: '做完了',
   };
+  const TEXT_SIZE_STORAGE_KEY = 'today-text-size';
+  const TEXT_SIZES = ['standard', 'large', 'xlarge'];
+  const textSizeButtons = [...document.querySelectorAll('[data-text-size-option]')];
+
+  function readTextSize() {
+    try {
+      const saved = localStorage.getItem(TEXT_SIZE_STORAGE_KEY);
+      if (TEXT_SIZES.includes(saved)) return saved;
+    } catch (error) {}
+    const current = document.documentElement.dataset.textSize;
+    return TEXT_SIZES.includes(current) ? current : 'large';
+  }
+
+  function applyTextSize(size, persist) {
+    const next = TEXT_SIZES.includes(size) ? size : 'large';
+    document.documentElement.dataset.textSize = next;
+    for (const button of textSizeButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.textSizeOption === next));
+    }
+    if (persist) {
+      try {
+        localStorage.setItem(TEXT_SIZE_STORAGE_KEY, next);
+      } catch (error) {}
+    }
+  }
+
+  for (const button of textSizeButtons) {
+    button.addEventListener('click', () => {
+      applyTextSize(button.dataset.textSizeOption, true);
+    });
+  }
+  applyTextSize(readTextSize(), false);
 
   function el(tag, className, text) {
     const node = document.createElement(tag);
