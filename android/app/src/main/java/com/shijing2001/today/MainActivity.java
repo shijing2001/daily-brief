@@ -8,7 +8,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
-    private static final String START_URL = "https://shijing2001.github.io/daily-brief/today/";
+    private static final String START_URL = "https://shijing2001.github.io/daily-brief/today/?v=2";
     private WebView webView;
 
     @Override
