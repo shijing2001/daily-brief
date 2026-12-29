@@ -1,0 +1,22 @@
+{
+  "projects": [
+    {
+      "id": "trpg",
+      "title": "文字冒险游戏",
+      "description": "做一个可以自由行动、由 AI 陪着玩的文字冒险游戏。现在还在整理最基本的规则和流程。",
+      "status": "active"
+    },
+    {
+      "id": "study",
+      "title": "自主学习",
+      "description": "按照自己的节奏看看书、做点题。最近在慢慢把每天的习惯找回来。",
+      "status": "active"
+    },
+    {
+      "id": "notes",
+      "title": "笔记与整理",
+      "description": "把想到的东西、看到的资料收在一起，方便以后翻。",
+      "status": "active"
+    }
+  ]
+}
