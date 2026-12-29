@@ -37,7 +37,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png">
   <link rel="apple-touch-icon" href="./icons/icon-180.png">
-  <link rel="stylesheet" href="./styles.css?v=4">
+  <link rel="stylesheet" href="./styles.css?v=5">
 </head>
 <body>
   <a class="skip-link" href="#app">跳到记录</a>
@@ -54,6 +54,11 @@
       <button class="text-size-option" type="button" data-text-size-option="standard" aria-pressed="false">标准</button>
       <button class="text-size-option" type="button" data-text-size-option="large" aria-pressed="true">大</button>
       <button class="text-size-option" type="button" data-text-size-option="xlarge" aria-pressed="false">更大</button>
+    </div>
+
+    <div class="refresh-control">
+      <button id="refresh-button" class="refresh-button" type="button" aria-label="刷新内容">刷新</button>
+      <span id="refresh-status" class="refresh-status" role="status" aria-live="polite"></span>
     </div>
 
     <div id="preview-banner" class="preview-banner" hidden>
@@ -74,6 +79,6 @@
     <img id="lightbox-image" alt="">
   </dialog>
 
-  <script src="./app.js?v=5" defer></script>
+  <script src="./app.js?v=6" defer></script>
 </body>
 </html>

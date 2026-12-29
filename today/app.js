@@ -5,6 +5,8 @@
   const previewBanner = document.getElementById('preview-banner');
   const lightbox = document.getElementById('lightbox');
   const lightboxImage = document.getElementById('lightbox-image');
+  const refreshButton = document.getElementById('refresh-button');
+  const refreshStatus = document.getElementById('refresh-status');
 
   const WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
   const STATUS_LABELS = {
@@ -384,6 +386,56 @@
     app.append(el('p', 'error', message));
   }
 
+  let refreshing = false;
+  let statusTimer = null;
+
+  function setRefreshStatus(text, tone) {
+    if (!refreshStatus) return;
+    refreshStatus.textContent = text || '';
+    refreshStatus.dataset.tone = tone || '';
+    if (statusTimer) {
+      clearTimeout(statusTimer);
+      statusTimer = null;
+    }
+    if (text) {
+      statusTimer = setTimeout(() => {
+        refreshStatus.textContent = '';
+        refreshStatus.dataset.tone = '';
+      }, 2500);
+    }
+  }
+
+  async function loadPage(options = {}) {
+    if (refreshing) return;
+    refreshing = true;
+    if (refreshButton) {
+      refreshButton.disabled = true;
+      refreshButton.setAttribute('aria-busy', 'true');
+    }
+    if (options.feedback) setRefreshStatus('正在刷新……', 'busy');
+    try {
+      const [entriesData, projectsData] = await Promise.all([
+        fetchJson('./data/entries.json'),
+        fetchJson('./data/projects.json'),
+      ]);
+      render(entriesData, projectsData);
+      if (options.feedback) setRefreshStatus('已更新', 'ok');
+    } catch (error) {
+      if (options.initial) {
+        renderError(error);
+      } else {
+        console.error(error);
+        if (options.feedback) setRefreshStatus('刷新失败，稍后再试', 'error');
+      }
+    } finally {
+      refreshing = false;
+      if (refreshButton) {
+        refreshButton.disabled = false;
+        refreshButton.removeAttribute('aria-busy');
+      }
+    }
+  }
+
   if (lightbox) {
     const closeButton = lightbox.querySelector('.lightbox-close');
     if (closeButton) closeButton.addEventListener('click', () => lightbox.close());
@@ -392,9 +444,21 @@
     });
   }
 
-  Promise.all([fetchJson('./data/entries.json'), fetchJson('./data/projects.json')])
-    .then(([entriesData, projectsData]) => render(entriesData, projectsData))
-    .catch(renderError);
+  if (refreshButton) {
+    refreshButton.addEventListener('click', () => loadPage({ feedback: true }));
+  }
+
+  window.todayRefreshPage = () => loadPage({});
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') loadPage({});
+  });
+
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) loadPage({});
+  });
+
+  loadPage({ initial: true });
 
   if ('serviceWorker' in navigator && window.isSecureContext) {
     window.addEventListener('load', () => {
