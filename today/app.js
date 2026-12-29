@@ -391,4 +391,12 @@
   Promise.all([fetchJson('./data/entries.json'), fetchJson('./data/projects.json')])
     .then(([entriesData, projectsData]) => render(entriesData, projectsData))
     .catch(renderError);
+
+  if ('serviceWorker' in navigator && window.isSecureContext) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch((error) => {
+        console.warn('Service worker registration failed:', error);
+      });
+    });
+  }
 })();
